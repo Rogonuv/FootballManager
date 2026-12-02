@@ -3,3 +3,6 @@
 *.obj
 /build/
 /Partida.txt
+
+/raylib/
+/PruebaRaylib.cpp
