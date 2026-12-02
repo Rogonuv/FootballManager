@@ -1,0 +1,10 @@
+FOOTBALL MANAGER - Motor de consola (C++17)
+1. Extrae el ZIP completo y abre esta carpeta en VS Code.
+2. Abre Terminal > New Terminal. Con MinGW g++ instalado, ejecuta:
+   g++ -std=c++17 main.cpp Jugador.cpp Equipo.cpp Liga.cpp Partido.cpp Draft.cpp Archivos.cpp Juego.cpp -o FootballManager.exe
+3. En PowerShell ejecuta .\FootballManager.exe
+   En Linux: ./FootballManager.exe
+4. Los tres TXT deben estar en el directorio de trabajo. No compiles el antiguo main junto a este proyecto.
+5. Nueva partida: nombre, draft automatico, menu. Guardar crea Partida.txt; cargar recupera el estado y el generador aleatorio.
+
+Diseno: 19 clubes de los datos existentes + tu club; 38 jornadas ida/vuelta. Titulares iniciales por media; cambios por posicion. Rivales tienen posiciones genericas DEF/MED/ATA. Poisson conserva la formula original con lambda limitada a 0.05..8. Asistencias simuladas con probabilidad 75%, goleadores ponderados por posicion. Se conservan los datos originales, no son una verificacion de plantillas reales. No incluye fichajes, lesiones, economia ni interfaz grafica. El draft es aleatorio sin eleccion interactiva. Los archivos de datos son editables.
