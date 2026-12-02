@@ -43,7 +43,7 @@ struct Replay {
    moves.push_back({s,w,9,false,false,1.25f});
    moves.push_back({s,9,0,true,a.second,1.45f});
   }
-  for(int a=0;a<2;a++)for(int i=0;i<11;i++){players[a][i]=spot(i,280,155,950,530,a!=0);velocity[a][i]={0,0};}
+  for(int a=0;a<2;a++)for(int i=0;i<11;i++){players[a][i]=spot(i,280,155,950,530,a!=0);if(i==0)players[a][i]={a?1215.f:295.f,420.f};velocity[a][i]={0,0};}
   ball=origin=players[moves[0].side][moves[0].from];
  }
  float minute()const{return done?90.f:90.f*(float(index)+time/moves[index].duration)/float(moves.size());}
@@ -64,9 +64,9 @@ struct Replay {
    Vector2 base=spot(i,280,155,950,530,a!=0);
    Vector2 target=base;
    if(i==0){
-    target.x=base.x+own*(attack?35.f:8.f);
-    target.y=420.f+clamp((ball.y-420.f)*.30f,-65.f,65.f);
-    if(!attack&&m.shot&&!m.goal)target.y=420.f+clamp((ball.y-420.f)*.45f,-45.f,45.f);
+    target.x=(a?1230.f:280.f)+own*(attack?32.f:14.f);
+    target.y=420.f+clamp((ball.y-420.f)*.18f,-29.f,29.f);
+    if(!attack&&m.shot&&!m.goal)target.y=420.f+clamp((ball.y-420.f)*.25f,-32.f,32.f);
    }else{
     float line=i<=4?0.f:i<=7?1.f:2.f;
     float shift=attack?(55.f+phase*14.f+progress*45.f):(35.f+progress*100.f);
@@ -82,6 +82,8 @@ struct Replay {
     // Keep teammates apart while preserving their tactical roles.
     for(int j=1;j<11;j++)if(j!=i){float dx=players[a][i].x-players[a][j].x,dy=players[a][i].y-players[a][j].y;float d=hypot(dx,dy);if(d>0.1f&&d<38.f){target.x+=dx/d*(38.f-d);target.y+=dy/d*(38.f-d);}}
    }
+   // Limit outfield runs by role; the keeper stays on his goal line.
+   if(i!=0){float depth=(target.x-280.f)/950.f;if(a)depth=1.f-depth;float low=i<=4?.10f:i<=7?.23f:.38f;float high=i<=4?.65f:i<=7?.76f:.84f;depth=clamp(depth,low,high);target.x=280.f+950.f*(a?1.f-depth:depth);}
    target=bound(target);
    Vector2 delta={target.x-players[a][i].x,target.y-players[a][i].y};
    float d=hypot(delta.x,delta.y),speed=min(d*3.f,i==0?85.f:145.f);
