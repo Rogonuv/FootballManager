@@ -1,0 +1,6 @@
+Copia Grafico.cpp y Compilar2D.bat a la raiz del proyecto existente.
+Abre Developer Command Prompt x86 y entra a FootballManager.
+Ejecuta Compilar2D.bat. Conserva main.cpp y Juego.cpp para la version consola.
+La partida guardada es compatible con la consola. Guardar sobrescribe Partida.txt.
+La animacion es ilustrativa: los resultados los determina el motor Poisson.
+Sonidos sintetizados: clic, gol y silbato. No requiere archivos de audio.
