@@ -158,6 +158,9 @@ public:
         for(int a=0;a<2;++a){shots[a]=corners[a]=throws[a]=0;for(int i=0;i<11;++i){players[a][i]=home(a,i);velocity[a][i]={0,0};if(i!=0)players[a][i].x=xAt(a,std::min(.46f,depth(a,players[a][i])));}}
         restart(Kick::Center,rnd(0,1),{CX,CY});
     }
+    // Read-only presentation API; no change to simulation decisions.
+    int possessionSide() const { return state==State::Carry ? side : -1; }
+    int possessionPlayer() const { return state==State::Carry ? owner : -1; }
     float minute()const{return done?90.f:std::min(89.9f,90*elapsed/duration);}
     std::string label()const{return done?"FINAL DEL PARTIDO":description;}
     void update(float dt){
