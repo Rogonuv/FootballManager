@@ -1,6 +1,27 @@
-Copia Grafico.cpp y Compilar2D.bat a la raiz del proyecto existente.
-Abre Developer Command Prompt x86 y entra a FootballManager.
-Ejecuta Compilar2D.bat. Conserva main.cpp y Juego.cpp para la version consola.
-La partida guardada es compatible con la consola. Guardar sobrescribe Partida.txt.
-La animacion es ilustrativa: los resultados los determina el motor Poisson.
-Sonidos sintetizados: clic, gol y silbato. No requiere archivos de audio.
+FOOTBALL MANAGER 2D - SEASON EDITION
+
+REQUISITOS
+Visual Studio 2022 Build Tools con C++ y Windows SDK.
+raylib 6.2 para Windows x86 MSVC (https://github.com/raysan5/raylib/releases).
+
+INSTALACION
+1. Descarga o clona el repositorio completo.
+2. Extrae raylib en la carpeta raylib de la raiz del proyecto.
+   Deben existir raylib/include/raylib.h y raylib/lib/raylib.lib.
+3. Abre x86 Developer Command Prompt for VS 2022.
+4. Entra a la carpeta del proyecto usando cd /d "ruta".
+5. Ejecuta Compilar2D.bat.
+6. Conserva Equipos.txt, Jugadores.txt y Draft.txt en la raiz.
+
+CONTROLES
+Ratón: menus y seleccion de jugadores.
+Espacio: pausar o continuar el partido.
+x1 / x2 / x4: velocidad de reproduccion.
+F11: pantalla completa.
+Sonido: activar o desactivar audio.
+Saltar partido: omite la animacion y conserva el resultado.
+
+Guardar partida crea o reemplaza Partida.txt. Cargar partida recupera el estado.
+El resultado se calcula mediante Poisson; la animacion representa ese resultado.
+Escudos, camisetas y sonido se generan por codigo.
+No se necesitan recursos graficos o de audio externos.
