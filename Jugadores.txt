@@ -1,0 +1,526 @@
+Djordje Petrovic,26,0,0,AFC Bournemouth,73,POR
+Julian Araujo,25,0,0,AFC Bournemouth,80,DEF
+Adrien Truffert,24,0,0,AFC Bournemouth,79,DEF
+Lewis Cook,29,0,0,AFC Bournemouth,80,DEF
+James Hill,24,0,0,AFC Bournemouth,78,DEF
+Julio Soler,21,0,0,AFC Bournemouth,79,DEF
+David Brooks,29,0,0,AFC Bournemouth,78,ATA
+Alex Scott,23,0,0,AFC Bournemouth,75,MED
+Evanilson,26,0,0,AFC Bournemouth,78,ATA
+Ryan Christie,31,0,0,AFC Bournemouth,79,MED
+Ben Gannon-Doak,20,0,0,AFC Bournemouth,72,MED
+Tyler Adams,27,0,0,AFC Bournemouth,74,MED
+Antonio Silva,22,0,0,AFC Bournemouth,75,DEF
+Adam Smith,35,0,0,AFC Bournemouth,79,DEF
+Marcus Tavernier,27,0,0,AFC Bournemouth,75,ATA
+Fraser Forster,38,0,0,AFC Bournemouth,75,POR
+Bafode Diakite,25,0,0,AFC Bournemouth,79,DEF
+Justin Kluivert,27,0,0,AFC Bournemouth,79,DEF
+Michele Di Gregorio,29,0,0,AFC Bournemouth,76,MED
+Amine Adli,26,0,0,AFC Bournemouth,78,ATA
+Eli Junior Kroupi,20,0,0,AFC Bournemouth,75,ATA
+Juanlu Sanchez,23,0,0,AFC Bournemouth,75,DEF
+Alex Toth,20,0,0,AFC Bournemouth,74,MED
+Max Aarons,26,0,0,AFC Bournemouth,80,DEF
+Daniel Jebbison,23,0,0,AFC Bournemouth,79,ATA
+Alvaro Rodriguez,22,0,0,AFC Bournemouth,77,ATA
+Rayan,20,0,0,AFC Bournemouth,71,ATA
+Veljko Milosavljevic,19,0,0,AFC Bournemouth,76,DEF
+David Raya,31,0,0,Arsenal,79,POR
+William Saliba,25,0,0,Arsenal,88,DEF
+Cristhian Mosquera,22,0,0,Arsenal,83,DEF
+Ben White,28,0,0,Arsenal,80,DEF
+Piero Hincapie,24,0,0,Arsenal,80,DEF
+Gabriel Magalhaes,28,0,0,Arsenal,89,DEF
+Bukayo Saka,25,0,0,Arsenal,88,ATA
+Martin Odegaard,27,0,0,Arsenal,86,MED
+Eberechi Eze,28,0,0,Arsenal,81,MED
+Jurrien Timber,25,0,0,Arsenal,79,DEF
+Kepa Arrizabalaga,31,0,0,Arsenal,84,POR
+Viktor Gyokeres,28,0,0,Arsenal,86,ATA
+Ezri Konsa,28,0,0,Arsenal,79,DEF
+Christos Tzolis,24,0,0,Arsenal,83,ATA
+Noni Madueke,24,0,0,Arsenal,82,ATA
+Mikel Merino,30,0,0,Arsenal,80,MED
+Kai Havertz,27,0,0,Arsenal,82,ATA
+Illan Meslier,26,0,0,Arsenal,84,POR
+Riccardo Calafiori,24,0,0,Arsenal,82,DEF
+Martin Zubimendi,27,0,0,Arsenal,82,MED
+Bruno Guimaraes,28,0,0,Arsenal,82,MED
+Declan Rice,27,0,0,Arsenal,88,MED
+Myles Lewis-Skelly,20,0,0,Arsenal,79,DEF
+Max Dowman,16,0,0,Arsenal,81,MED
+Zion Suzuki,24,0,0,Aston Villa,78,POR
+Matty Cash,29,0,0,Aston Villa,81,DEF
+Victor Lindelof,32,0,0,Aston Villa,80,DEF
+Taylor Harwood-Bellis,24,0,0,Aston Villa,79,MED
+Tyrone Mings,33,0,0,Aston Villa,76,DEF
+Ross Barkley,32,0,0,Aston Villa,77,MED
+John McGinn,31,0,0,Aston Villa,82,MED
+Boubacar Kamara,26,0,0,Aston Villa,77,MED
+Emi Buendia,29,0,0,Aston Villa,76,MED
+Nicolas Jackson,25,0,0,Aston Villa,77,ATA
+Matteo Ruggeri,24,0,0,Aston Villa,83,DEF
+Pau Torres,29,0,0,Aston Villa,78,DEF
+Alejandro Garnacho,22,0,0,Aston Villa,81,ATA
+Tammy Abraham,28,0,0,Aston Villa,81,ATA
+Ibrahim Mbaye,18,0,0,Aston Villa,80,ATA
+Jamaldeen Jimoh-Aloba,19,0,0,Aston Villa,76,MED
+Ian Maatsen,24,0,0,Aston Villa,82,DEF
+Amadou Onana,25,0,0,Aston Villa,81,MED
+Lamare Bogarde,22,0,0,Aston Villa,77,DEF
+Leon Goretzka,31,0,0,Aston Villa,80,MED
+Aaron Wan-Bissaka,28,0,0,Aston Villa,80,MED
+Joao Gomes,25,0,0,Aston Villa,82,MED
+Brian Madjo,17,0,0,Aston Villa,76,ATA
+Marco Bizot,35,0,0,Aston Villa,78,POR
+James Wright,21,0,0,Aston Villa,78,DEF
+Johan Manzambi,20,0,0,Aston Villa,80,MED
+Alysson Edward,20,0,0,Aston Villa,77,ATA
+Modou Keba Cisse,21,0,0,Aston Villa,76,MED
+Caoimhin Kelleher,27,0,0,Brentford,80,POR
+Aaron Hickey,24,0,0,Brentford,78,DEF
+Rico Henry,29,0,0,Brentford,80,DEF
+Sepp van den Berg,24,0,0,Brentford,76,DEF
+Yehor Yarmolyuk,22,0,0,Brentford,79,MED
+Kevin Schade,24,0,0,Brentford,78,ATA
+Mathias Jensen,30,0,0,Brentford,80,MED
+Igor Thiago,25,0,0,Brentford,80,ATA
+Josh Dasilva,27,0,0,Brentford,74,MED
+Dango Ouattara,24,0,0,Brentford,80,ATA
+Hakon Valdimarsson,24,0,0,Brentford,79,POR
+Callum Wilson,34,0,0,Brentford,77,ATA
+Fabio Carvalho,24,0,0,Brentford,74,ATA
+Antoni Milambo,21,0,0,Brentford,80,MED
+Mamadou Sangare,24,0,0,Brentford,78,MED
+Jaidon Anthony,26,0,0,Brentford,74,ATA
+Kristoffer Ajer,28,0,0,Brentford,73,DEF
+Nathan Collins,25,0,0,Brentford,74,DEF
+Keane Lewis-Potter,25,0,0,Brentford,75,DEF
+Mikkel Damsgaard,26,0,0,Brentford,75,MED
+El Hadji Malick Diouf,21,0,0,Brentford,73,MED
+Vitaly Janelt,28,0,0,Brentford,78,MED
+Ellery Balcombe,26,0,0,Brentford,73,POR
+Michael Kayode,22,0,0,Brentford,78,DEF
+Kim Ji-Soo,21,0,0,Brentford,80,MED
+Gustavo Nunes,20,0,0,Brentford,78,ATA
+Jannik Schuster,20,0,0,Brentford,76,MED
+Kaye Furo,19,0,0,Brentford,75,ATA
+Benjamin Fredrick,21,0,0,Brentford,73,DEF
+Bart Verbruggen,24,0,0,Brighton & Hove Albion,80,POR
+Jaouen Hadjam,23,0,0,Brighton & Hove Albion,79,DEF
+Pascal Struijk,27,0,0,Brighton & Hove Albion,80,DEF
+Lewis Dunk,34,0,0,Brighton & Hove Albion,78,DEF
+Kaoru Mitoma,29,0,0,Brighton & Hove Albion,78,ATA
+Jack Hinshelwood,21,0,0,Brighton & Hove Albion,73,MED
+Stefanos Tzimas,20,0,0,Brighton & Hove Albion,76,ATA
+Georginio Rutter,24,0,0,Brighton & Hove Albion,78,ATA
+Yankuba Minteh,22,0,0,Brighton & Hove Albion,73,ATA
+Promise David,25,0,0,Brighton & Hove Albion,73,ATA
+Pascal Gross,35,0,0,Brighton & Hove Albion,78,MED
+Chema Andres,21,0,0,Brighton & Hove Albion,75,MED
+Ibrahim Osman,21,0,0,Brighton & Hove Albion,77,ATA
+Charalampos Kostoulas,19,0,0,Brighton & Hove Albion,73,ATA
+Costinha,26,0,0,Brighton & Hove Albion,78,DEF
+Olivier Boscagli,28,0,0,Brighton & Hove Albion,80,DEF
+Jason Steele,36,0,0,Brighton & Hove Albion,79,POR
+Ferdi Kadioglu,26,0,0,Brighton & Hove Albion,78,DEF
+Diego Gomez,23,0,0,Brighton & Hove Albion,80,DEF
+Yasin Ayari,22,0,0,Brighton & Hove Albion,79,MED
+Mats Wieffer,26,0,0,Brighton & Hove Albion,78,MED
+Evan Ferguson,21,0,0,Brighton & Hove Albion,77,ATA
+Maxim De Cuyper,25,0,0,Brighton & Hove Albion,79,DEF
+Michael Svoboda,27,0,0,Brighton & Hove Albion,73,DEF
+Matt O'Riley,25,0,0,Brighton & Hove Albion,76,MED
+Malick Yalcouye,20,0,0,Brighton & Hove Albion,76,MED
+Zadok Yohanna,19,0,0,Brighton & Hove Albion,76,MED
+Tom McGill,26,0,0,Brighton & Hove Albion,77,POR
+Femi Azeez,25,0,0,Brighton & Hove Albion,74,ATA
+Emiliano Martinez,34,0,0,Chelsea,81,POR
+Marco Palestra,21,0,0,Chelsea,78,DEF
+Wesley Fofana,25,0,0,Chelsea,80,DEF
+Valentin Barco,22,0,0,Chelsea,80,DEF
+Maxence Lacroix,26,0,0,Chelsea,80,DEF
+Levi Colwill,23,0,0,Chelsea,77,DEF
+Pedro Neto,26,0,0,Chelsea,79,ATA
+Joao Pedro,25,0,0,Chelsea,76,ATA
+Cole Palmer,24,0,0,Chelsea,86,POR
+Jamie Gittens,22,0,0,Chelsea,79,ATA
+Jordan Henderson,36,0,0,Chelsea,82,POR
+Morgan Rogers,24,0,0,Chelsea,80,MED
+Danny Welbeck,35,0,0,Chelsea,78,ATA
+Jorrel Hato,20,0,0,Chelsea,76,DEF
+Emanuel Emegha,23,0,0,Chelsea,79,ATA
+Geovany Quenda,19,0,0,Chelsea,75,ATA
+Reece James,26,0,0,Chelsea,76,DEF
+Moises Caicedo,24,0,0,Chelsea,88,MED
+Malo Gusto,23,0,0,Chelsea,78,DEF
+Teddy Sharman-Lowe,23,0,0,Chelsea,78,POR
+Pep Chavarria,28,0,0,Chelsea,80,DEF
+Aaron Anselmino,21,0,0,Chelsea,76,DEF
+Josh Acheampong,20,0,0,Chelsea,78,DEF
+Tayo Subuloye,18,0,0,Chelsea,81,DEF
+Mike Penders,21,0,0,Chelsea,81,POR
+Estevao,19,0,0,Chelsea,80,ATA
+Gabriel Slonina,22,0,0,Chelsea,78,POR
+Romeo Lavia,22,0,0,Chelsea,77,MED
+Kendry Paez,19,0,0,Chelsea,75,MED
+Harrison McMahon,20,0,0,Chelsea,82,MED
+Justin Osagie,21,0,0,Chelsea,81,DEF
+Dean Henderson,29,0,0,Crystal Palace,80,POR
+Tyrick Mitchell,27,0,0,Crystal Palace,79,DEF
+Chadi Riad,23,0,0,Crystal Palace,74,DEF
+Axel Disasi,28,0,0,Crystal Palace,74,DEF
+Jaydee Canvot,20,0,0,Crystal Palace,71,DEF
+Ismaila Sarr,28,0,0,Crystal Palace,75,ATA
+Jefferson Lerma,31,0,0,Crystal Palace,77,MED
+Eddie Nketiah,27,0,0,Crystal Palace,77,ATA
+Yeremy Pino,23,0,0,Crystal Palace,79,ATA
+Dwight McNeil,26,0,0,Crystal Palace,79,ATA
+Zavier Gozo,19,0,0,Crystal Palace,77,ATA
+Jean-Philippe Mateta,29,0,0,Crystal Palace,75,ATA
+Takehiro Tomiyasu,27,0,0,Crystal Palace,79,DEF
+Daichi Kamada,30,0,0,Crystal Palace,81,MED
+Will Hughes,31,0,0,Crystal Palace,81,DEF
+Adam Wharton,22,0,0,Crystal Palace,77,MED
+Honest Ahanor,18,0,0,Crystal Palace,77,DEF
+Jorgen Strand Larsen,26,0,0,Crystal Palace,79,ATA
+Quinten Timber,25,0,0,Crystal Palace,77,DEF
+Dario Osorio,22,0,0,Crystal Palace,80,ATA
+Anan Khalaili,22,0,0,Crystal Palace,77,ATA
+Chris Richards,26,0,0,Crystal Palace,76,DEF
+Cheick Doucoure,26,0,0,Crystal Palace,75,MED
+Evann Guessand,25,0,0,Crystal Palace,77,ATA
+Oscar Mingueza,27,0,0,Crystal Palace,79,DEF
+Remi Matthews,32,0,0,Crystal Palace,78,POR
+Ben Chilwell,29,0,0,Crystal Palace,81,DEF
+Walter Benitez,33,0,0,Crystal Palace,79,POR
+Jordan Pickford,32,0,0,Everton,75,POR
+Ainsley Maitland-Niles,29,0,0,Everton,77,MED
+Jarrad Branthwaite,24,0,0,Everton,74,DEF
+Michael Keane,33,0,0,Everton,79,DEF
+James Tarkowski,33,0,0,Everton,80,DEF
+Kiernan Dewsbury-Hall,28,0,0,Everton,80,DEF
+Jack Grealish,31,0,0,Everton,74,ATA
+Thierno Barry,23,0,0,Everton,78,ATA
+Mark Travers,27,0,0,Everton,80,POR
+Jake O'Brien,25,0,0,Everton,78,DEF
+Vitaliy Mykolenko,27,0,0,Everton,77,DEF
+Tyrique George,20,0,0,Everton,71,ATA
+Tyler Dibling,20,0,0,Everton,77,ATA
+Brennan Johnson,25,0,0,Everton,76,ATA
+Christian Norgaard,32,0,0,Everton,79,MED
+Carlos Alcaraz,23,0,0,Everton,79,MED
+Hayden Hackney,24,0,0,Everton,78,MED
+Tom King,31,0,0,Everton,77,POR
+Merlin Rohl,24,0,0,Everton,78,MED
+James Garner,25,0,0,Everton,80,DEF
+Harrison Armstrong,19,0,0,Everton,76,MED
+Fraser Barnsley,21,0,0,Everton,80,MED
+Bernd Leno,34,0,0,Fulham,76,POR
+Kenny Tete,30,0,0,Fulham,75,DEF
+Calvin Bassey,26,0,0,Fulham,72,DEF
+Jorge Cuenca,26,0,0,Fulham,76,DEF
+Joachim Andersen,30,0,0,Fulham,73,DEF
+Harrison Reed,31,0,0,Fulham,77,MED
+Gonzalo Garcia,22,0,0,Fulham,74,ATA
+Cesar Palacios,21,0,0,Fulham,72,MED
+Rodrigo Muniz,25,0,0,Fulham,77,ATA
+Tom Cairney,35,0,0,Fulham,75,MED
+Kevin,23,0,0,Fulham,79,ATA
+Oscar Bobb,23,0,0,Fulham,78,ATA
+Hugo Larsson,22,0,0,Fulham,78,MED
+Sander Berge,28,0,0,Fulham,75,MED
+Alex Iwobi,30,0,0,Fulham,76,ATA
+Jonah Kusi-Asare,19,0,0,Fulham,72,MED
+Shea Charles,22,0,0,Fulham,79,MED
+Manuel Angel,22,0,0,Fulham,76,MED
+Timothy Castagne,30,0,0,Fulham,72,DEF
+David Affengruber,25,0,0,Fulham,74,DEF
+Benjamin Lecomte,35,0,0,Fulham,73,POR
+Josh King,19,0,0,Fulham,75,POR
+Ryan Sessegnon,26,0,0,Fulham,77,ATA
+Emile Smith Rowe,26,0,0,Fulham,78,DEF
+Antonee Robinson,29,0,0,Fulham,74,DEF
+Macaulay Zepa,18,0,0,Fulham,76,MED
+Alex Borto,22,0,0,Fulham,75,POR
+Michael Allen,22,0,0,Fulham,75,POR
+Jack Butland,33,0,0,Hull City,69,POR
+Lewie Coyle,30,0,0,Hull City,71,DEF
+Ryan Giles,26,0,0,Hull City,74,DEF
+Charlie Hughes,22,0,0,Hull City,70,DEF
+Hidemasa Morita,31,0,0,Hull City,70,MED
+Semi Ajayi,32,0,0,Hull City,75,DEF
+Sorba Thomas,27,0,0,Hull City,73,ATA
+Eliot Matazo,24,0,0,Hull City,69,MED
+Oliver McBurnie,30,0,0,Hull City,72,ATA
+Mohamed Belloumi,24,0,0,Hull City,70,ATA
+Joe Gelhardt,24,0,0,Hull City,75,ATA
+Dillon Phillips,31,0,0,Hull City,73,POR
+Jens Hjerto-Dahl,20,0,0,Hull City,72,MED
+John Egan,33,0,0,Hull City,73,DEF
+Paddy McNair,31,0,0,Hull City,75,DEF
+Brooke Norton-Cuffy,22,0,0,Hull City,74,MED
+Konstantinos Tzolakis,23,0,0,Hull City,75,POR
+Elliot Stroud,24,0,0,Hull City,72,MED
+Lucas Herrington,19,0,0,Hull City,72,MED
+Matt Targett,31,0,0,Hull City,68,DEF
+Matt Crooks,32,0,0,Hull City,72,MED
+Regan Slater,27,0,0,Hull City,73,MED
+Ilyas Ansah,21,0,0,Hull City,69,ATA
+Lucas Gourna-Douath,23,0,0,Hull City,70,MED
+Nobel Mendy,22,0,0,Hull City,72,DEF
+Abdulkadir Omur,27,0,0,Hull City,75,ATA
+Tim Iroegbunam,23,0,0,Hull City,74,MED
+Mohamed-Ali Cho,22,0,0,Hull City,73,ATA
+Alex Palmer,30,0,0,Ipswich Town,70,POR
+Darnell Furlong,30,0,0,Ipswich Town,74,DEF
+Leif Davis,26,0,0,Ipswich Town,70,DEF
+Cedric Kipre,29,0,0,Ipswich Town,69,DEF
+Azor Matusiwa,28,0,0,Ipswich Town,75,MED
+Issa Diop,29,0,0,Ipswich Town,76,DEF
+Abdul Fatawu,22,0,0,Ipswich Town,73,ATA
+Sindre Egeli,20,0,0,Ipswich Town,74,ATA
+Zian Flemming,28,0,0,Ipswich Town,74,ATA
+Julio Enciso,22,0,0,Ipswich Town,74,ATA
+Jaden Philogene,24,0,0,Ipswich Town,69,ATA
+Florentino,27,0,0,Ipswich Town,73,MED
+Jack Taylor,28,0,0,Ipswich Town,76,MED
+Emersonn,22,0,0,Ipswich Town,72,ATA
+Kasey McAteer,24,0,0,Ipswich Town,75,ATA
+Sasa Lukic,30,0,0,Ipswich Town,69,MED
+Jacob Greaves,26,0,0,Ipswich Town,74,DEF
+Exequiel Palacios,27,0,0,Ipswich Town,69,MED
+Dara O'Shea,27,0,0,Ipswich Town,75,DEF
+David Button,37,0,0,Ipswich Town,70,POR
+Christian Walton,30,0,0,Ipswich Town,73,POR
+Chuba Akpom,30,0,0,Ipswich Town,71,ATA
+Marcelino Nunez,26,0,0,Ipswich Town,73,MED
+Anis Mehmeti,25,0,0,Ipswich Town,74,ATA
+Kjell Scherpen,26,0,0,Ipswich Town,76,POR
+Daizen Maeda,28,0,0,Ipswich Town,70,ATA
+Abdoul Ouattara,20,0,0,Ipswich Town,69,ATA
+Jack Clarke,25,0,0,Ipswich Town,72,ATA
+James Trafford,23,0,0,Leeds United,72,POR
+Jayden Bogle,26,0,0,Leeds United,76,DEF
+Gabriel Gudmundsson,27,0,0,Leeds United,78,DEF
+Ethan Ampadu,26,0,0,Leeds United,75,DEF
+Tarik Muharemovic,23,0,0,Leeds United,76,DEF
+Joe Rodon,28,0,0,Leeds United,76,DEF
+Daniel James,28,0,0,Leeds United,77,DEF
+Sean Longstaff,28,0,0,Leeds United,74,MED
+Dominic Calvert-Lewin,29,0,0,Leeds United,72,MED
+Harry Wilson,29,0,0,Leeds United,73,ATA
+Brenden Aaronson,25,0,0,Leeds United,76,ATA
+Lukas Nmecha,27,0,0,Leeds United,73,ATA
+Jaka Bijol,27,0,0,Leeds United,77,DEF
+Michael Zetterer,31,0,0,Leeds United,72,POR
+Anton Stach,27,0,0,Leeds United,74,MED
+Noah Okafor,26,0,0,Leeds United,72,ATA
+Alex Cairns,33,0,0,Leeds United,73,POR
+Ao Tanaka,28,0,0,Leeds United,76,MED
+Jean-Matteo Bahoya,21,0,0,Leeds United,78,ATA
+James Justin,29,0,0,Leeds United,78,DEF
+Melvin Bard,25,0,0,Leeds United,75,DEF
+Nico Elvedi,29,0,0,Leeds United,73,DEF
+Ilia Gruev,26,0,0,Leeds United,76,MED
+Rory Mahady,20,0,0,Leeds United,71,MED
+Alfie Cresswell,19,0,0,Leeds United,71,DEF
+Jayden Lienou,18,0,0,Leeds United,71,DEF
+Callum Mills,18,0,0,Leeds United,76,DEF
+Alisson Becker,33,0,0,Liverpool,85,POR
+Joe Gomez,29,0,0,Liverpool,82,DEF
+Wataru Endo,33,0,0,Liverpool,84,MED
+Virgil van Dijk,35,0,0,Liverpool,84,DEF
+Jeremy Jacquet,21,0,0,Liverpool,80,DEF
+Milos Kerkez,22,0,0,Liverpool,82,DEF
+Florian Wirtz,23,0,0,Liverpool,89,MED
+Dominik Szoboszlai,25,0,0,Liverpool,83,MED
+Alexander Isak,27,0,0,Liverpool,80,ATA
+Alexis Mac Allister,27,0,0,Liverpool,82,MED
+Conor Bradley,23,0,0,Liverpool,85,DEF
+Federico Chiesa,28,0,0,Liverpool,85,ATA
+Giovanni Leoni,19,0,0,Liverpool,81,DEF
+Cody Gakpo,27,0,0,Liverpool,85,ATA
+Kostas Tsimikas,30,0,0,Liverpool,86,DEF
+Hugo Ekitike,24,0,0,Liverpool,82,ATA
+Victor Munoz,23,0,0,Liverpool,79,DEF
+Giorgi Mamardashvili,25,0,0,Liverpool,80,POR
+Freddie Woodman,29,0,0,Liverpool,81,POR
+Bradley Barcola,24,0,0,Liverpool,80,DEF
+Jeremie Frimpong,25,0,0,Liverpool,80,DEF
+Ronald Araujo,27,0,0,Liverpool,82,DEF
+Ryan Gravenberch,24,0,0,Liverpool,83,MED
+Trey Nyoni,19,0,0,Liverpool,77,MED
+Luke Chambers,22,0,0,Liverpool,85,DEF
+Isaac Mabaya,22,0,0,Liverpool,86,DEF
+James McConnell,22,0,0,Liverpool,82,DEF
+Vitezslav Jaros,25,0,0,Liverpool,84,POR
+Lewis Koumas,21,0,0,Liverpool,81,DEF
+Rio Ngumoha,18,0,0,Liverpool,82,ATA
+Jayden Danns,20,0,0,Liverpool,81,ATA
+Harvey Davies,23,0,0,Liverpool,84,POR
+Gianluigi Donnarumma,27,0,0,Manchester City,89,POR
+Ruben Dias,29,0,0,Manchester City,86,DEF
+Elliot Anderson,23,0,0,Manchester City,79,MED
+Marc Guehi,26,0,0,Manchester City,81,DEF
+Iliman Ndiaye,26,0,0,Manchester City,81,ATA
+Mateo Kovacic,32,0,0,Manchester City,82,MED
+Erling Haaland,26,0,0,Manchester City,91,ATA
+Rayan Cherki,23,0,0,Manchester City,82,ATA
+Jeremy Doku,24,0,0,Manchester City,79,ATA
+Marcus Bettinelli,34,0,0,Manchester City,81,POR
+Enzo Fernandez,25,0,0,Manchester City,81,MED
+Rayan Ait-Nouri,25,0,0,Manchester City,79,ATA
+Vitor Reis,20,0,0,Manchester City,80,DEF
+Josko Gvardiol,24,0,0,Manchester City,84,DEF
+Matheus Nunes,28,0,0,Manchester City,86,ATA
+Geronimo Rulli,34,0,0,Manchester City,82,POR
+Claudio Echeverri,20,0,0,Manchester City,76,MED
+Ayyoub Bouaddi,18,0,0,Manchester City,85,MED
+Nico O'Reilly,21,0,0,Manchester City,82,MED
+Allan,22,0,0,Manchester City,80,MED
+Antoine Semenyo,26,0,0,Manchester City,85,ATA
+Abdukodir Khusanov,22,0,0,Manchester City,86,DEF
+Phil Foden,26,0,0,Manchester City,84,ATA
+Ryan McAidoo,18,0,0,Manchester City,82,MED
+Kaden Braithwaite,18,0,0,Manchester City,81,MED
+Rico Lewis,21,0,0,Manchester City,85,DEF
+Senne Lammens,24,0,0,Manchester United,79,POR
+Diogo Dalot,27,0,0,Manchester United,80,DEF
+Noussair Mazraoui,28,0,0,Manchester United,76,DEF
+Matthijs de Ligt,27,0,0,Manchester United,80,DEF
+Harry Maguire,33,0,0,Manchester United,80,DEF
+Lisandro Martinez,28,0,0,Manchester United,76,POR
+Mason Mount,27,0,0,Manchester United,82,MED
+Bruno Fernandes,32,0,0,Manchester United,76,MED
+Marcus Rashford,28,0,0,Manchester United,79,ATA
+Matheus Cunha,27,0,0,Manchester United,76,DEF
+Joshua Zirkzee,25,0,0,Manchester United,79,ATA
+Karl Darlow,35,0,0,Manchester United,76,POR
+Patrick Dorgu,21,0,0,Manchester United,81,DEF
+Leny Yoro,20,0,0,Manchester United,81,DEF
+Amad Diallo,24,0,0,Manchester United,80,ATA
+Andrey Santos,22,0,0,Manchester United,78,MED
+Youri Tielemans,29,0,0,Manchester United,81,MED
+Bryan Mbeumo,27,0,0,Manchester United,75,ATA
+Carlos Baleba,22,0,0,Manchester United,80,MED
+Tom Heaton,40,0,0,Manchester United,77,POR
+Luke Shaw,31,0,0,Manchester United,82,DEF
+Manuel Ugarte,25,0,0,Manchester United,75,MED
+Ayden Heaven,20,0,0,Manchester United,74,DEF
+Benjamin Sesko,23,0,0,Manchester United,81,ATA
+Shea Lacey,19,0,0,Manchester United,79,ATA
+Kobbie Mainoo,21,0,0,Manchester United,77,MED
+Jack Fletcher,19,0,0,Manchester United,74,MED
+Tyler Fletcher,19,0,0,Manchester United,74,MED
+Harry Amass,19,0,0,Manchester United,75,DEF
+Dermot Mee,23,0,0,Manchester United,81,POR
+Nick Pope,34,0,0,Newcastle United,79,POR
+Tino Livramento,23,0,0,Newcastle United,83,DEF
+Lewis Hall,22,0,0,Newcastle United,81,DEF
+Sven Botman,26,0,0,Newcastle United,77,DEF
+Fabian Schar,34,0,0,Newcastle United,81,DEF
+Nico Gonzalez,24,0,0,Newcastle United,82,MED
+Joelinton,30,0,0,Newcastle United,77,MED
+Aladji Bamba,20,0,0,Newcastle United,79,MED
+Yoane Wissa,30,0,0,Newcastle United,81,ATA
+William Osula,23,0,0,Newcastle United,80,ATA
+Harvey Barnes,28,0,0,Newcastle United,79,ATA
+Malick Thiaw,25,0,0,Newcastle United,77,DEF
+Sean Steur,18,0,0,Newcastle United,76,MED
+Bazoumana Toure,20,0,0,Newcastle United,76,ATA
+Anthony Elanga,24,0,0,Newcastle United,82,ATA
+Matias Fernandez-Pardo,21,0,0,Newcastle United,78,MED
+Lukas Hornicek,24,0,0,Newcastle United,77,POR
+Jacob Murphy,31,0,0,Newcastle United,81,ATA
+Ewen Jaouen,20,0,0,Newcastle United,75,POR
+Joe Willock,27,0,0,Newcastle United,82,MED
+Mark Gillespie,34,0,0,Newcastle United,81,POR
+Aidan Harris,19,0,0,Newcastle United,79,MED
+Dan Burn,34,0,0,Newcastle United,78,DEF
+Amar Dedic,24,0,0,Newcastle United,79,DEF
+Jacob Ramsey,25,0,0,Newcastle United,81,MED
+Leo Shahar,19,0,0,Newcastle United,80,DEF
+Lewis Miley,20,0,0,Newcastle United,77,DEF
+Ousmane Diomande,22,0,0,Nottingham Forest,75,DEF
+Neco Williams,25,0,0,Nottingham Forest,81,DEF
+Murillo,24,0,0,Nottingham Forest,78,DEF
+Ibrahim Sangare,28,0,0,Nottingham Forest,74,MED
+Callum Hudson-Odoi,25,0,0,Nottingham Forest,74,MED
+Nicolas Dominguez,28,0,0,Nottingham Forest,77,MED
+Chris Wood,34,0,0,Nottingham Forest,74,ATA
+Morgan Gibbs-White,26,0,0,Nottingham Forest,81,DEF
+Igor Jesus,25,0,0,Nottingham Forest,74,ATA
+John Victor,30,0,0,Nottingham Forest,75,POR
+Dan Ndoye,25,0,0,Nottingham Forest,75,ATA
+Arnaud Kalimuendo,24,0,0,Nottingham Forest,79,ATA
+Liam Delap,23,0,0,Nottingham Forest,76,ATA
+Xaver Schlager,28,0,0,Nottingham Forest,81,MED
+Ryan Yates,28,0,0,Nottingham Forest,75,MED
+Jair Cunha,21,0,0,Nottingham Forest,79,DEF
+James McAtee,23,0,0,Nottingham Forest,77,DEF
+Luca Netz,23,0,0,Nottingham Forest,79,DEF
+Matz Sels,34,0,0,Nottingham Forest,74,POR
+Daniel Munoz,30,0,0,Nottingham Forest,81,DEF
+Nikola Milenkovic,28,0,0,Nottingham Forest,75,DEF
+Steven Benda,27,0,0,Nottingham Forest,80,POR
+Ola Aina,29,0,0,Nottingham Forest,75,DEF
+Nicolo Savona,23,0,0,Nottingham Forest,76,DEF
+Kevin Danso,28,0,0,Sunderland,72,DEF
+Daniel Ballard,27,0,0,Sunderland,75,DEF
+Dayann Methalie,20,0,0,Sunderland,73,DEF
+Chemsdine Talbi,21,0,0,Sunderland,70,MED
+Alan Browne,31,0,0,Sunderland,75,MED
+Brian Brobbey,24,0,0,Sunderland,75,ATA
+Nilson Angulo,23,0,0,Sunderland,75,ATA
+Chris Rigg,19,0,0,Sunderland,70,MED
+Thomas Meunier,35,0,0,Sunderland,75,DEF
+Luke O'Nien,31,0,0,Sunderland,72,DEF
+Romaine Mundle,23,0,0,Sunderland,72,ATA
+Omar Alderete,29,0,0,Sunderland,76,DEF
+Reinildo Mandava,32,0,0,Sunderland,72,DEF
+Wilson Isidor,26,0,0,Sunderland,73,ATA
+Habib Diarra,22,0,0,Sunderland,75,MED
+Nordi Mukiele,28,0,0,Sunderland,74,DEF
+Simon Moore,36,0,0,Sunderland,72,POR
+Robin Roefs,23,0,0,Sunderland,77,POR
+Noah Sadiki,21,0,0,Sunderland,75,MED
+Enzo Le Fee,26,0,0,Sunderland,74,MED
+Jules Ahoka,20,0,0,Sunderland,76,MED
+Melker Ellborg,23,0,0,Sunderland,76,POR
+Trai Hume,24,0,0,Sunderland,71,DEF
+Granit Xhaka,34,0,0,Sunderland,75,MED
+Jocelin Ta Bi,20,0,0,Sunderland,69,MED
+Malick Fofana,21,0,0,Sunderland,70,DEF
+Tymur Tutierov,21,0,0,Sunderland,71,ATA
+Andrew Robertson,32,0,0,Tottenham Hotspur,75,DEF
+Tosin Adarabioyo,29,0,0,Tottenham Hotspur,82,DEF
+Marcos Senesi,29,0,0,Tottenham Hotspur,81,DEF
+Jan Paul van Hecke,26,0,0,Tottenham Hotspur,78,DEF
+Xavi Simons,23,0,0,Tottenham Hotspur,82,MED
+Conor Gallagher,26,0,0,Tottenham Hotspur,78,MED
+James Maddison,29,0,0,Tottenham Hotspur,80,DEF
+Mathys Tel,21,0,0,Tottenham Hotspur,81,ATA
+Destiny Udogie,23,0,0,Tottenham Hotspur,77,DEF
+Archie Gray,20,0,0,Tottenham Hotspur,79,DEF
+Lucas Bergvall,20,0,0,Tottenham Hotspur,79,MED
+Sandro Tonali,26,0,0,Tottenham Hotspur,78,MED
+Savio,22,0,0,Tottenham Hotspur,78,ATA
+Mateus Fernandes,22,0,0,Tottenham Hotspur,79,MED
+Dominic Solanke,29,0,0,Tottenham Hotspur,81,ATA
+Mohammed Kudus,26,0,0,Tottenham Hotspur,80,ATA
+Dejan Kulusevski,26,0,0,Tottenham Hotspur,81,ATA
+Omar Marmoush,27,0,0,Tottenham Hotspur,75,ATA
+Pedro Porro,27,0,0,Tottenham Hotspur,75,DEF
+Mykhailo Mudryk,25,0,0,Tottenham Hotspur,77,ATA
+Wilson Odobert,21,0,0,Tottenham Hotspur,82,ATA
+Rodrigo Bentancur,29,0,0,Tottenham Hotspur,78,MED
+Antonin Kinsky,23,0,0,Tottenham Hotspur,81,POR
+Ben Davies,33,0,0,Tottenham Hotspur,80,POR
+Micky van de Ven,25,0,0,Tottenham Hotspur,81,DEF
+Martin Dubravka,37,0,0,Tottenham Hotspur,75,POR
+Brandon Austin,27,0,0,Tottenham Hotspur,77,POR
+Mikey Moore,19,0,0,Tottenham Hotspur,74,POR
+Jacob Knightbridge,22,0,0,Tottenham Hotspur,80,POR
+Luca Williams-Barnett,18,0,0,Tottenham Hotspur,74,DEF
