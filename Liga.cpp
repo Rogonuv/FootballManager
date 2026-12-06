@@ -59,7 +59,7 @@ bool Liga::avanzar(mt19937&r) {
 
 void Liga::mostrarJornada(size_t j)const {
     if (j >= calendario.size())return;
-    cout << "Jornada " << j + 1 << '\n';
+    cout << "Matchday " << j + 1 << '\n';
     for (auto p:calendario[j]) {
         cout << teams[p.local].obtenerNombre() << " ";
         if (p.gl<0)cout << "vs";
@@ -83,7 +83,7 @@ vector<int> Liga::clasificacion()const {
 }
 
 void Liga::tabla()const {
-    cout << left << setw(30) << "Club" << " PJ PG PE PP GF GC DG PTS\n";
+    cout << left << setw(30) << "Club" << " P W D L GF GA GD PTS\n";
     for (int i:clasificacion()) {
         auto&e = teams[i];
         cout << left << setw(30) << e.obtenerNombre() << right << setw(3) << e.pj << setw(3) << e.pg << setw(3) << e.pe << setw(3) << e.pp << setw(3) << e.gf << setw(3) << e.gc << setw(3) << e.gf - e.gc << setw(4) << e.puntos() << '\n';

@@ -67,15 +67,23 @@ int main() {
     Partido match{};
     Replay replay;
     bool running = true;
+    bool dirty = false;
+    int exitRequest = 0;
     SetExitKey(KEY_NULL);
-    while (running && !WindowShouldClose()) {
+    while (running) {
+        if (WindowShouldClose()) {
+            if (!active || !dirty) break;
+            exitRequest = 2;
+        }
         if (IsKeyPressed(KEY_F11))ToggleFullscreen();
+        const bool modalAtStart = exitRequest != 0;
+        uiBlocked = modalAtStart;
         float zoom = min(GetScreenWidth() / 1280.f, GetScreenHeight() / 800.f);
         zoom = max(zoom, .01f);
         int ox = int((GetScreenWidth() - 1280*zoom) / 2), oy = int((GetScreenHeight() - 800*zoom) / 2);
         SetMouseOffset(-ox, -oy);
         SetMouseScale(1.f / zoom, 1.f / zoom);
-        ambience(playing);
+        ambience(playing && !modalAtStart);
         BeginTextureMode(frame);
         ClearBackground(bg);
         DrawRectangleGradientV(0, 0, 1280, 800,{14, 25, 42, 255}, bg);
@@ -85,7 +93,7 @@ int main() {
                 txt("SEASON EDITION  /  2D", 90, 65, 18, accent);
                 txt("FOOTBALL", 90, 100, 67, ink);
                 txt("MANAGER", 90, 178, 77, accent);
-                txt("Construye tu club. Domina la liga.", 94, 280, 25, muted);
+                txt("Build your club. Dominate the league.", 94, 280, 25, muted);
                 tile(695, 90, 530, 590);
                 pitch(720, 120, 480, 530);
                 for (int i = 0; i<11; i++) {
@@ -96,39 +104,41 @@ int main() {
                     shirt(p, Color{48, 151, 228, 255}, i + 1);
                     shirt(q, Color{220, 76, 102, 255}, i + 1);
                 }
-                txt("Nombre de tu club", 95, 360, 22);
+                txt("Your club name", 95, 360, 22);
                 tile(95, 400, 510, 54);
                 int c;
                 while ((c = GetCharPressed())>0)if (c >= 32 && c<127 && name.size()<30)name += char(c);
                 if (IsKeyPressed(KEY_BACKSPACE) && !name.empty())name.pop_back();
-                txt(name.empty() ? "Escribe aqui...":name, 110, 417, 22, name.empty() ? muted:ink);
-                if (button("Nueva partida", 95, 480, 510, 52)) {
-                    if (name.find_first_not_of(' ') == string::npos)status = "Escribe un nombre de club.";
+                txt(name.empty() ? "Type here...":name, 110, 417, 22, name.empty() ? muted:ink);
+                if (button("New game", 95, 480, 510, 52)) {
+                    if (name.find_first_not_of(' ') == string::npos)status = "Enter a club name.";
                     else {
                         Liga fresh = cargarBase();
                         bool valid = true;
                         for (auto&e:fresh.teams)if (lower(e.obtenerNombre()) == lower(name))valid = false;
-                        if (!valid)status = "Ese club ya existe.";
+                        if (!valid)status = "That club already exists.";
                         else {
                             fresh.usuario = int(fresh.teams.size());
                             fresh.agregarEquipo(crearDraft(name, cargarDraft(), rng));
                             fresh.generarCalendario();
                             l = move(fresh);
                             active = true;
+                            dirty = true;
                             page = 1;
-                            status = "Draft completado: 22 jugadores.";
+                            status = "Draft complete: 22 players.";
                         }
                     }
                 }
-                if (button("Cargar partida", 95, 545, 510, 52)) {
+                if (button("Load game", 95, 545, 510, 52)) {
                     l = cargar(rng);
                     active = true;
+                    dirty = false;
                     page = 0;
-                    status = "Partida cargada.";
+                    status = "Game loaded.";
                 }
-                if (button("Salir", 95, 610, 510, 45))running = false;
+                if (button("Exit", 95, 610, 510, 45))running = false;
                 txt(cut(status, 600), 95, 680, 18, accent);
-                txt("F11  Pantalla completa    |    Ventana ajustable", 95, 748, 16, muted);
+                txt("F11  Fullscreen    |    Resizable window", 95, 748, 16, muted);
             } else {
                 auto&e = l.teams.at(l.usuario);
                 DrawRectangleGradientV(0, 0, 230, 800,{24, 39, 59, 255},{14, 23, 38, 255});
@@ -136,7 +146,7 @@ int main() {
                 txt("FM / 2D", 20, 18, 30, accent);
                 crest(e.obtenerNombre(), 18, 55, 38, clubColor(e.obtenerNombre()));
                 txt(cut(e.obtenerNombre(), 155, 16), 65, 67, 16);
-                vector<string> tabs ={"Inicio", "Plantilla / tactica", "Clasificacion", "Calendario", "Goleadores", "Asistencias", "Clubes rivales", "Partido 2D"};
+                vector<string> tabs ={"Home", "Squad / tactics", "Standings", "Fixtures", "Top scorers", "Assists", "Rival clubs", "2D Match"};
                 for (int i = 0; i<int(tabs.size());++i)if (button(tabs[i], 12, 112 + i*49, 206, 43, page == i)) {
                     if (!playing) {
                         page = i;
@@ -144,22 +154,31 @@ int main() {
                         selected = -1;
                     }
                 }
-                if (button("Guardar partida", 12, 530, 206, 43) && !playing) {
+                if (button("Save game", 12, 530, 206, 43) && !playing) {
                     guardar(l, rng);
-                    status = "Partida guardada.";
+                    dirty = false;
+                    status = "Game saved.";
                 }
-                if (button(soundOn ? "Sonido: ON":"Sonido: OFF", 12, 580, 206, 43))soundOn = !soundOn;
-                if (button("Menu principal", 12, 630, 206, 43) && !playing) {
-                    active = false;
-                    status = "";
+                if (button(soundOn ? "Sound: ON":"Sound: OFF", 12, 580, 206, 43))soundOn = !soundOn;
+                if (button("Main menu", 12, 630, 206, 43)) {
+                    if (dirty) exitRequest = 1;
+                    else {
+                        active = false;
+                        playing = false;
+                        status.clear();
+                    }
                 }
-                txt("Jornada "+to_string(l.jornada) +" / "+to_string(l.calendario.size()), 20, 705, 16, muted);
+                if (button("Exit game", 12, 680, 206, 35)) {
+                    if (dirty) exitRequest = 2;
+                    else running = false;
+                }
+                txt("Matchday "+to_string(l.jornada) +" / "+to_string(l.calendario.size()), 20, 723, 16, muted);
                 if (!l.calendario.empty()) {
-                    DrawRectangleRounded({20, 732, 190, 7}, 1, 4, edge);
+                    DrawRectangleRounded({20, 747, 190, 7}, 1, 4, edge);
                     float progress = clamp(float(l.jornada) / float(l.calendario.size()), 0.f, 1.f);
-                    if (progress>0)DrawRectangleRounded({20, 732, 190*progress, 7}, 1, 4, accent);
+                    if (progress>0)DrawRectangleRounded({20, 747, 190*progress, 7}, 1, 4, accent);
                 }
-                txt("F11  Pantalla completa", 20, 759, 14, muted);
+                txt("F11  Fullscreen", 20, 759, 14, muted);
                 txt(tabs[page], 255, 22, 32);
                 line(255, 66, 1250, 66);
                 txt(cut(status, 990), 255, 765, 18, accent);
@@ -168,33 +187,34 @@ int main() {
                     int rank = int(find(order.begin(), order.end(), l.usuario) - order.begin()) + 1;
                     tile(270, 85, 970, 115);
                     crest(e.obtenerNombre(), 288, 101, 82, clubColor(e.obtenerNombre()));
-                    txt("TU CLUB  /  TEMPORADA", 392, 102, 17, muted);
+                    txt("YOUR CLUB  /  SEASON", 392, 102, 17, muted);
                     txt(cut(e.obtenerNombre(), 790, 38), 390, 131, 38);
-                    metric("POSICION", rank, 270, 220, 225);
-                    metric("PUNTOS", e.puntos(), 515, 220, 225);
-                    metric("VICTORIAS", e.pg, 760, 220, 225);
-                    metric("GOLES", e.gf, 1005, 220, 225);
+                    metric("POSITION", rank, 270, 220, 225);
+                    metric("POINTS", e.puntos(), 515, 220, 225);
+                    metric("WINS", e.pg, 760, 220, 225);
+                    metric("GOALS", e.gf, 1005, 220, 225);
                     e.calcularPromedios();
                     tile(270, 353, 960, 76);
-                    strength("ATAQUE", int(e.obtenerAtaque()), 290, 365, 280);
-                    strength("MEDIOCAMPO", int(e.obtenerMediocampo()), 610, 365, 280);
-                    strength("DEFENSA", int(e.obtenerDefensa()), 930, 365, 280);
+                    strength("ATTACK", int(e.obtenerAtaque()), 290, 365, 280);
+                    strength("MIDFIELD", int(e.obtenerMediocampo()), 610, 365, 280);
+                    strength("DEFENCE", int(e.obtenerDefensa()), 930, 365, 280);
                     if (l.jornada<l.calendario.size()) {
-                        for (auto p:l.calendario[l.jornada])if (p.local == l.usuario || p.visitante == l.usuario)txt("Proximo: "+l.teams[p.local].obtenerNombre() +" vs "+l.teams[p.visitante].obtenerNombre(), 270, 440, 24);
-                        if (button("Ir al partido", 270, 510, 350, 58))page = 7;
-                        if (button("Simular temporada completa", 270, 585, 350, 58)) {
+                        for (auto p:l.calendario[l.jornada])if (p.local == l.usuario || p.visitante == l.usuario)txt("Next: "+l.teams[p.local].obtenerNombre() +" vs "+l.teams[p.visitante].obtenerNombre(), 270, 440, 24);
+                        if (button("Go to match", 270, 510, 350, 58))page = 7;
+                        if (button("Simulate full season", 270, 585, 350, 58)) {
+                            dirty = true;
                             while (l.avanzar(rng)) {
                             }
-                            status = "Temporada finalizada.";
+                            status = "Season complete.";
                             page = 0;
                         }
                     } else {
                         tile(270, 451, 960, 240, Color{32, 48, 49, 255});
                         trophy(381, 528, 69);
-                        txt(order[0] == l.usuario ? "CAMPEON DE LIGA":"TEMPORADA FINALIZADA", 480, 485, 28, gold);
+                        txt(order[0] == l.usuario ? "LEAGUE CHAMPIONS":"SEASON COMPLETE", 480, 485, 28, gold);
                         txt(cut(l.teams[order[0]].obtenerNombre(), 725, 39), 480, 528, 39, ink);
-                        txt("Puntos del campeon: "+to_string(l.teams[order[0]].puntos()) +"  |  Tu posicion: "+to_string(rank), 480, 586, 20, muted);
-                        if (button("Ver clasificacion final", 480, 630, 315, 42))page = 2;
+                        txt("Champion points: "+to_string(l.teams[order[0]].puntos()) +"  |  Your position: "+to_string(rank), 480, 586, 20, muted);
+                        if (button("View final standings", 480, 630, 315, 42))page = 2;
                     }
                 }
                 if (page == 1) {
@@ -208,30 +228,32 @@ int main() {
                         tile(x, y, 62, 39, Color{12, 30, 40, 240});
                         DrawRectangle(x + 3, y + 5, 3, 29, rc);
                         centered(to_string(j->media), x + 32, y + 4, 21, rc);
-                        centered(j->posicion, x + 32, y + 24, 12, muted);
+                        centered(positionLabel(j->posicion), x + 32, y + 24, 12, muted);
                         string label = cut(shortName(j->name), 94, 13);
                         int lx = clamp(int(p.x) - tw(label, 13) / 2, 271, 786 - tw(label, 13));
                         txt(label, lx, y + 44, 13, ink);
                     }
-                    txt("Selecciona titular y suplente de igual posicion", 810, 82, 16, muted);
+                    txt("Select a starter and a sub in the same position", 810, 82, 16, muted);
                     for (int i = 0; i<int(e.player.size());++i) {
                         auto&j = e.player[i];
                         bool t = find(e.titulares.begin(), e.titulares.end(), i) != e.titulares.end();
-                        bool clicked = button(string(t ? "T  ":"S  ") + j.posicion +"  "+cut(j.name, 265, 16), 810, 110 + i*28, 445, 26, selected == i);
+                        bool clicked = button(string(t ? "XI  ":"S  ") + positionLabel(j.posicion) +"  "+cut(j.name, 265, 16), 810, 110 + i*28, 445, 26, selected == i);
                         DrawRectangleRounded({1198.f, float(113 + i*28), 48, 20}, .4f, 4, ratingColor(j.media));
                         centered(to_string(j.media), 1222, 114 + i*28, 16, bg);
                         if (clicked) {
                             if (t)selected = i;
                             else if (selected >= 0) {
-                                status = e.cambiar(selected, i) ? "Cambio realizado.":"Posicion incompatible.";
+                                bool changed = e.cambiar(selected, i);
+                                if (changed) dirty = true;
+                                status = changed ? "Lineup updated." : "Positions do not match.";
                                 selected = -1;
-                            } else status = "Selecciona primero un titular.";
+                            } else status = "Select a starter first.";
                         }
                     }
                 }
                 if (page == 2) {
                     txt("#    CLUB", 270, 90, 20, muted);
-                    const char* headers[] ={"PJ", "PG", "PE", "PP", "GF", "GC", "DG", "PTS"};
+                    const char* headers[] ={"P", "W", "D", "L", "GF", "GA", "GD", "PTS"};
                     for (int k = 0; k<8; k++)txt(headers[k], 680 + k*70, 90, 18, muted);
                     int n = 0;
                     for (int id:l.clasificacion()) {
@@ -248,10 +270,10 @@ int main() {
                     }
                 }
                 if (page == 3) {
-                    if (button("Anterior", 270, 85, 140, 40) && history>0)--history;
-                    if (button("Siguiente", 430, 85, 140, 40) && history + 1<int(l.calendario.size()))++history;
-                    if (button("Actual", 590, 85, 140, 40))history = min(int(l.jornada), int(l.calendario.size()) - 1);
-                    txt("Jornada "+to_string(history + 1), 780, 95, 24);
+                    if (button("Previous", 270, 85, 140, 40) && history>0)--history;
+                    if (button("Next", 430, 85, 140, 40) && history + 1<int(l.calendario.size()))++history;
+                    if (button("Current", 590, 85, 140, 40))history = min(int(l.jornada), int(l.calendario.size()) - 1);
+                    txt("Matchday "+to_string(history + 1), 780, 95, 24);
                     int i = 0;
                     for (auto p:l.calendario.at(history)) {
                         int y = 150 + i++*53;
@@ -288,12 +310,12 @@ int main() {
                     auto&t = l.teams.at(rival);
                     crest(t.obtenerNombre(), 590, 78, 42, clubColor(t.obtenerNombre()));
                     txt(cut(t.obtenerNombre(), 580, 26), 650, 86, 26);
-                    scroll = clamp(scroll - int(GetMouseWheelMove())*3, 0, max(0, int(t.player.size()) - 20));
+                    scroll = clamp(scroll - (modalAtStart ? 0 : int(GetMouseWheelMove())*3), 0, max(0, int(t.player.size()) - 20));
                     for (int i = scroll; i<int(t.player.size()) && i<scroll + 20;++i) {
                         auto&j = t.player[i];
                         int y = 130 +(i - scroll)*30;
                         DrawRectangle(590, y, 645, 27, i % 2 ? panel:Color{14, 25, 40, 255});
-                        txt(j.posicion, 603, y + 4, 17, muted);
+                        txt(positionLabel(j.posicion), 603, y + 4, 17, muted);
                         txt(cut(j.name, 470, 18), 670, y + 4, 18);
                         centered(to_string(j.media), 1202, y + 4, 18, ratingColor(j.media));
                     }
@@ -303,9 +325,10 @@ int main() {
                         if (l.jornada<l.calendario.size()) {
                             for (auto p:l.calendario[l.jornada])if (p.local == l.usuario || p.visitante == l.usuario)match = p;
                             txt(l.teams[match.local].obtenerNombre() +" vs "+l.teams[match.visitante].obtenerNombre(), 270, 100, 28);
-                            if (button("Jugar jornada", 270, 155, 240, 50)) {
+                            if (button("Play matchday", 270, 155, 240, 50)) {
                                 size_t j = l.jornada;
                                 l.avanzar(rng);
+                                dirty = true;
                                 for (auto p:l.calendario[j])if (p.local == l.usuario || p.visitante == l.usuario)match = p;
                                 replay.reset(match, rng);
                                 playing = true;
@@ -315,18 +338,18 @@ int main() {
                                 play(whistleSound);
                             }
                         } else {
-                            txt("Temporada finalizada", 270, 100, 28, accent);
-                            if (button("Ver resumen de temporada", 270, 155, 300, 50))page = 0;
+                            txt("Season complete", 270, 100, 28, accent);
+                            if (button("View season summary", 270, 155, 300, 50))page = 0;
                         }
                         if (l.jornada>0) {
-                            txt("Ultima jornada", 270, 245, 24);
+                            txt("Last matchday", 270, 245, 24);
                             int i = 0;
                             for (auto p:l.calendario[l.jornada - 1])txt(l.teams[p.local].obtenerNombre() +"   "+to_string(p.gl) +" - "+to_string(p.gv) +"   "+l.teams[p.visitante].obtenerNombre(), 270, 285 + i++*40, 20);
                         }
                     } else {
-                        if (IsKeyPressed(KEY_SPACE))paused = !paused;
+                        if (!modalAtStart && IsKeyPressed(KEY_SPACE))paused = !paused;
                         int previousGoals = replay.left + replay.right;
-                        if (!paused) {
+                        if (!paused && exitRequest == 0) {
                             float dt = min(GetFrameTime(), .05f);
                             for (int step = 0; step<speed && !replay.done;++step)replay.update(dt);
                         }
@@ -347,9 +370,9 @@ int main() {
                         crest(an, 860, 82, 35, awayKit);
                         txt(cut(an, 235, 20), 905, 90, 20);
                         txt(to_string(int(replay.minute())) +"'", 1190, 90, 23, accent);
-                        txt("TIROS  "+to_string(replay.shots[0]) +" - "+to_string(replay.shots[1]), 282, 131, 16, muted);
+                        txt("SHOTS  "+to_string(replay.shots[0]) +" - "+to_string(replay.shots[1]), 282, 131, 16, muted);
                         txt("CORNERS  "+to_string(replay.corners[0]) +" - "+to_string(replay.corners[1]), 570, 131, 16, muted);
-                        txt("BANDAS  "+to_string(replay.throws[0]) +" - "+to_string(replay.throws[1]), 905, 131, 16, muted);
+                        txt("THROW-INS  "+to_string(replay.throws[0]) +" - "+to_string(replay.throws[1]), 905, 131, 16, muted);
                         pitch(280, 155, 950, 530);
                         int ownerSide = replay.possessionSide(), ownerSlot = replay.possessionPlayer();
                         for (int a = 0; a<2;++a)for (int i = 0; i<11;++i) {
@@ -366,20 +389,20 @@ int main() {
                         }
                         if (goalFlash>0) {
                             DrawRectangleRounded({545, 170, 420, 64}, .25f, 8,{11, 24, 39, 225});
-                            centered("GOOOL!", 755, 180, 39, gold);
+                            centered("GOAL!", 755, 180, 39, gold);
                         }
                         if (paused) {
                             DrawRectangleRounded({655, 390, 200, 60}, .2f, 8,{9, 18, 28, 230});
-                            centered("EN PAUSA", 755, 409, 23, ink);
+                            centered("PAUSED", 755, 409, 23, ink);
                         }
-                        bool skip = button("Saltar partido", 270, 703, 164, 42);
-                        if (button(paused ? "Continuar":"Pausa", 444, 703, 115, 42, paused))paused = !paused;
+                        bool skip = button("Skip match", 270, 703, 164, 42);
+                        if (button(paused ? "Resume":"Pause", 444, 703, 115, 42, paused))paused = !paused;
                         if (button("x"+to_string(speed), 569, 703, 85, 42))speed = speed == 1 ? 2:speed == 2 ? 4:1;
                         txt(cut(replay.label(), 570, 19), 675, 715, 19, accent);
                         if (skip || replay.done) {
                             playing = false;
                             play(whistleSound);
-                            status = "Final: "+to_string(match.gl) +" - "+to_string(match.gv);
+                            status = "Full time: "+to_string(match.gl) +" - "+to_string(match.gv);
                         }
                     }
                 }
@@ -388,6 +411,35 @@ int main() {
             status = ex.what();
             playing = false;
             txt(cut(status, 1000), 250, 735, 18, ORANGE);
+        }
+        // Draw the modal on top and prevent clicks from reaching the underlying screen.
+        if (exitRequest != 0) {
+            DrawRectangle(0, 0, 1280, 800, {0, 0, 0, 175});
+            tile(295, 268, 690, 250, panel);
+            centered("Unsaved changes", 640, 291, 30, gold);
+            centered(exitRequest == 2 ? "Are you sure you want to exit?" :
+                     "Return to the main menu?", 640, 344, 23);
+            centered("Your progress will be lost unless you save.", 640, 380, 19, muted);
+            uiBlocked = !modalAtStart;
+            int choice = 0;
+            if (button("Save and leave", 320, 435, 205, 48, true)) choice = 1;
+            if (button("Leave without saving", 535, 435, 230, 48)) choice = 2;
+            if (button("Cancel", 775, 435, 185, 48)) choice = 3;
+            if (modalAtStart && IsKeyPressed(KEY_ESCAPE)) choice = 3;
+            if (choice == 1 || choice == 2) {
+                try {
+                    if (choice == 1) guardar(l, rng);
+                    dirty = false;
+                    playing = false;
+                    if (exitRequest == 2) running = false;
+                    else { active = false; status.clear(); }
+                    exitRequest = 0;
+                } catch (const exception& ex) {
+                    status = ex.what();
+                    exitRequest = 0; // Stay in the game if saving fails.
+                }
+            } else if (choice == 3) exitRequest = 0;
+            uiBlocked = false;
         }
         EndTextureMode();
         BeginDrawing();

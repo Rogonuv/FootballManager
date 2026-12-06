@@ -98,9 +98,10 @@ static void ambience(bool enabled) {
     } else if (IsSoundPlaying(crowdSound))StopSound(crowdSound);
 }
 
+static bool uiBlocked = false;
 static bool button(string s, int x, int y, int w, int h, bool selected = false) {
     Rectangle r ={float(x), float(y), float(w), float(h)};
-    bool hover = CheckCollisionPointRec(GetMousePosition(), r);
+    bool hover = !uiBlocked && CheckCollisionPointRec(GetMousePosition(), r);
     Color fill = selected ? accent:hover ? Color{42, 66, 83, 255}:Color{25, 40, 57, 255};
     DrawRectangleRounded(r, .23f, 8, fill);
     if (!selected && hover)DrawRectangle(x + 3, y + 8, 3, max(1, h - 16), accent);

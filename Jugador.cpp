@@ -21,5 +21,5 @@ std::string Jugador::obtenerPosicion() const {
 }
 
 void Jugador::mostrar() const {
-    std::cout << name << " | " << posicion << " | " << media << " | G: " << goals << " A: " << assists << '\n';
+    std::cout << name << " | " << positionLabel(posicion) << " | " << media << " | G: " << goals << " A: " << assists << '\n';
 }

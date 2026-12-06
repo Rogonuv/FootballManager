@@ -25,21 +25,22 @@ static string minusculas(string s) {
 
 void ejecutarJuego() {
     mt19937 r(random_device{}());
-    cout << "FOOTBALL MANAGER\n1. Nueva partida\n2. Cargar partida\n";
+    cout << "FOOTBALL MANAGER\n1. New game\n2. Load game\n";
     int modo = leer();
     if (modo != 1 && modo != 2)return;
     Liga l("Premier League");
+    bool dirty = modo == 1;
     if (modo == 2)l = cargar(r);
     else {
         l = cargarBase();
         string nombre;
         while (true) {
-            cout << "Nombre de tu club: ";
+            cout << "Your club name: ";
             if (!getline(cin, nombre))return;
             bool valido = nombre.find_first_not_of(" \t") != string::npos;
             for (auto&e:l.teams)if (minusculas(e.obtenerNombre()) == minusculas(nombre))valido = false;
             if (valido)break;
-            cout << "Nombre invalido o repetido.\n";
+            cout << "Invalid or duplicate club name.\n";
         }
         l.usuario = l.teams.size();
         l.agregarEquipo(crearDraft(nombre, cargarDraft(), r));
@@ -49,9 +50,17 @@ void ejecutarJuego() {
 
     auto& e = l.teams[l.usuario];
     while (true) {
-        cout << "\n" << e.obtenerNombre() << " | Jornadas " << l.jornada << "/" << l.calendario.size() << "\n1 Plantilla\n2 Clubes\n3 Plantilla rival\n4 Promedios\n5 Cambiar titular\n6 Proxima jornada\n7 Simular jornada\n8 Tabla\n9 Goleadores\n10 Asistencias\n11 Historial\n12 Guardar\n13 Simular resto de temporada\n0 Salir\n";
+        cout << "\n" << e.obtenerNombre() << " | Matchdays " << l.jornada << "/" << l.calendario.size() << "\n1 Squad\n2 Clubs\n3 Rival squad\n4 Team ratings\n5 Change starter\n6 Next matchday\n7 Simulate matchday\n8 Standings\n9 Top scorers\n10 Assists\n11 Match history\n12 Save game\n13 Simulate remaining season\n0 Exit\n";
         int op = leer();
-        if (op == 0 || op == -1)return;
+        if (op == -1) return;
+        if (op == 0) {
+            if (!dirty) return;
+            cout << "Unsaved changes. 1 Save and exit, 2 Exit without saving, 3 Cancel\n";
+            int choice = leer();
+            if (choice == 1) { guardar(l, r); return; }
+            if (choice == 2 || choice == -1) return;
+            continue;
+        }
         switch (op) {
             case 1:e.mostrarplantilla();
             break;
@@ -74,18 +83,20 @@ void ejecutarJuego() {
             }
             case 5: {
                 e.mostrarplantilla();
-                cout << "Numero del titular: ";
+                cout << "Starter number: ";
                 int a = leer() - 1;
-                cout << "Numero del suplente de igual posicion: ";
+                cout << "Substitute number (same position): ";
                 int b = leer() - 1;
-                cout <<(e.cambiar(a, b) ? "Cambio realizado\n":"Cambio invalido\n");
+                bool changed = e.cambiar(a, b);
+                if (changed) dirty = true;
+                cout << (changed ? "Lineup updated\n" : "Invalid lineup change\n");
                 break;
             }
             case 6:if (l.jornada<l.calendario.size())l.mostrarJornada(l.jornada);
-            else cout << "Temporada finalizada\n";
+            else cout << "Season complete\n";
             break;
-            case 7:if (l.avanzar(r))l.mostrarJornada(l.jornada - 1);
-            else cout << "Temporada finalizada\n";
+            case 7:if (l.avanzar(r)) { dirty = true; l.mostrarJornada(l.jornada - 1); }
+            else cout << "Season complete\n";
             break;
             case 8:l.tabla();
             break;
@@ -93,23 +104,25 @@ void ejecutarJuego() {
             break;
             case 10:l.goleadores(true);
             break;
-            case 11:cout << "Numero de jornada jugada: ";
+            case 11:cout << "Completed matchday number: ";
             {
                 int j = leer();
                 if (j>0 && size_t(j) <= l.jornada)l.mostrarJornada(j - 1);
-                else cout << "Jornada invalida\n";
+                else cout << "Invalid matchday\n";
             }
             break;
             case 12:guardar(l, r);
-            cout << "Partida guardada\n";
+            dirty = false;
+            cout << "Game saved\n";
             break;
             case 13:while (l.avanzar(r)) {
+                dirty = true;
             }
             l.tabla();
             break;
-            default:cout << "Opcion invalida\n";
+            default:cout << "Invalid option\n";
         }
-        if ((op == 7 || op == 13) && l.jornada == l.calendario.size())cout << "Campeon: " << l.teams[l.clasificacion()[0]].obtenerNombre() << '\n';
+        if ((op == 7 || op == 13) && l.jornada == l.calendario.size())cout << "Champion: " << l.teams[l.clasificacion()[0]].obtenerNombre() << '\n';
     }
 
 }

@@ -114,10 +114,10 @@ class Replay {
         ball = p;
         if (type == Kick::Center) {
             owner = 9;
-            description = "Saque de centro";
+            description = "Kick-off";
         } else if (type == Kick::GoalKick) {
             owner = 0;
-            description = "Saque de puerta";
+            description = "Goal kick";
         } else if (type == Kick::Corner) {
             owner = nearest(a, p);
             ++corners[a];
@@ -125,7 +125,7 @@ class Replay {
         } else {
             owner = nearest(a, p);
             ++throws[a];
-            description = "Saque de banda";
+            description = "Throw-in";
         }
     }
 
@@ -147,14 +147,14 @@ class Replay {
         Vector2 middle = mix(ball, p, .55f);
         int rival = nearest(1 - side, middle);
         if (!safe && rnd(0, 99)<24 && dist(players[1 - side][rival], middle)<95) {
-            launch(End::Steal, 1 - side, rival, middle, 440, "Interceptacion");
+            launch(End::Steal, 1 - side, rival, middle, 440, "Interception");
             return;
         }
         if (!safe && rnd(0, 99)<7) {
-            launch(End::Throw, 1 - side, 0,{p.x, p.y<CY ? Y - 5:Y + H + 5}, 410, "Balon fuera por banda");
+            launch(End::Throw, 1 - side, 0,{p.x, p.y<CY ? Y - 5:Y + H + 5}, 410, "Ball out for a throw-in");
             return;
         }
-        launch(End::Pass, side, i, p, longBall ? 540.f:440.f, longBall ? "Balon largo":"Pase");
+        launch(End::Pass, side, i, p, longBall ? 540.f:440.f, longBall ? "Long ball":"Pass");
     }
 
     int choosePass(bool forward) {
@@ -180,17 +180,17 @@ class Replay {
         int other = 1 - side;
         if (goal) {
             float gy = CY +(players[other][0].y>CY ? -1.f:1.f)*randf(22, 29);
-            launch(End::Goal, side, owner,{gx + dir(side)*8, gy}, 760, "Remate a porteria");
+            launch(End::Goal, side, owner,{gx + dir(side)*8, gy}, 760, "Shot on goal");
             return;
         }
         int r = rnd(0, 99);
-        if (r<35)launch(End::Save, other, 0, inside({xAt(other, .035f), CY + randf(-26, 26)}), 720, "Disparo / parada");
-        else if (r<62)launch(End::Wide, other, 0,{gx + dir(side)*6, CY +(rnd(0, 1) ? 1.f:-1.f)*randf(60, 180)}, 710, "Remate desviado");
-        else if (r<82)launch(End::Corner, side, 0,{gx + dir(side)*6, CY +(rnd(0, 1) ? 1.f:-1.f)*randf(42, 80)}, 680, "Desvio a corner");
+        if (r<35)launch(End::Save, other, 0, inside({xAt(other, .035f), CY + randf(-26, 26)}), 720, "Shot / save");
+        else if (r<62)launch(End::Wide, other, 0,{gx + dir(side)*6, CY +(rnd(0, 1) ? 1.f:-1.f)*randf(60, 180)}, 710, "Shot wide");
+        else if (r<82)launch(End::Corner, side, 0,{gx + dir(side)*6, CY +(rnd(0, 1) ? 1.f:-1.f)*randf(42, 80)}, 680, "Deflected for a corner");
         else {
             Vector2 p = inside({xAt(side, .87f), CY + randf(-85, 85)});
             int a = rnd(0, 1);
-            launch(End::Rebound, a, nearest(a, p), p, 580, "Rebote en el area");
+            launch(End::Rebound, a, nearest(a, p), p, 580, "Rebound in the box");
         }
     }
 
@@ -198,7 +198,7 @@ class Replay {
         if (due()) {
             if (side != goals[nextGoal]) {
                 int a = 1 - side, i = nearest(a, ball);
-                launch(End::Steal, a, i, mix(ball, players[a][i], .65f), 420, "Recuperacion y contraataque");
+                launch(End::Steal, a, i, mix(ball, players[a][i], .65f), 420, "Turnover and counterattack");
                 return;
             }
             Vector2 p = players[side][owner];
@@ -210,12 +210,12 @@ class Replay {
                 runTarget = inside({xAt(side, .77f), CY + std::clamp(p.y - CY, -105.f, 105.f)});
                 timer = 0;
                 actionTime = dist(p, runTarget) / 145.f +.6f;
-                description = "Conduccion hacia el area";
+                description = "Dribble toward the box";
                 return;
             }
             int i = rnd(0, 2) + 8;
             Vector2 target = inside({xAt(side, .75f), CY + randf(-120, 120)});
-            launch(End::Pass, side, i, target, 480, "Pase filtrado al espacio");
+            launch(End::Pass, side, i, target, 480, "Through ball");
             return;
         }
         float d = depth(side, ball);
@@ -225,36 +225,36 @@ class Replay {
             return;
         }
         if (elapsed>18 && throws[0] + throws[1] == 0) {
-            launch(End::Throw, 1 - side, 0,{ball.x, ball.y<CY ? Y - 5:Y + H + 5}, 440, "Despeje a la banda");
+            launch(End::Throw, 1 - side, 0,{ball.x, ball.y<CY ? Y - 5:Y + H + 5}, 440, "Clearance out of play");
             return;
         }
         if (d>.64f &&(r<30 ||(elapsed>34 && corners[0] + corners[1] == 0))) {
             if (elapsed>34 && corners[0] + corners[1] == 0) {
                 ++shots[side];
-                launch(End::Corner, side, 0,{xAt(side, 1) + dir(side)*6, CY + 50}, 680, "Remate desviado a corner");
+                launch(End::Corner, side, 0,{xAt(side, 1) + dir(side)*6, CY + 50}, 680, "Shot deflected for a corner");
             } else shoot(false);
             return;
         }
         if (r<16 && space(side, ball)<110) {
             int a = 1 - side, i = nearest(a, ball);
-            launch(End::Steal, a, i, mix(ball, players[a][i], .55f), 300, "Robo de balon");
+            launch(End::Steal, a, i, mix(ball, players[a][i], .55f), 300, "Tackle / turnover");
             return;
         }
         if (r<30) {
             runTarget = inside({xAt(side, std::min(.85f, d +.09f)), ball.y + randf(-80, 80)});
             timer = 0;
             actionTime = randf(.8f, 1.3f);
-            description = "Conduccion y desmarques";
+            description = "Dribbling and off-ball runs";
             return;
         }
         if (r<43) {
             pass(owner == 8 ? 10:8, true);
-            if (outcome == End::Pass)description = "Cambio de banda";
+            if (outcome == End::Pass)description = "Switch of play";
             return;
         }
         if (r<53 && d>.60f && std::abs(ball.y - CY)>130 && owner != 9) {
             pass(9, true);
-            if (outcome == End::Pass)description = "Centro al area";
+            if (outcome == End::Pass)description = "Cross into the box";
             return;
         }
         pass(choosePass(r>58), r>87);
@@ -272,7 +272,7 @@ class Replay {
             ++nextGoal;
             state = State::Celebration;
             timer = 0;
-            description = "GOOOL!";
+            description = "GOAL!";
             return;
         }
         if (outcome == End::Wide) {
@@ -397,7 +397,7 @@ public:
     }
 
     std::string label()const {
-        return done ? "FINAL DEL PARTIDO":description;
+        return done ? "FULL TIME":description;
     }
 
     void update(float dt) {
@@ -410,7 +410,7 @@ public:
             if (dist(players[side][owner], inside(restartPoint))<19 && timer>.65f) {
                 if (kick == Kick::Corner) {
                     int i = owner == 9 ? 8:9;
-                    launch(End::Pass, side, i, inside({xAt(side, .85f), CY + randf(-70, 70)}), 480, "Centro desde el corner");
+                    launch(End::Pass, side, i, inside({xAt(side, .85f), CY + randf(-70, 70)}), 480, "Corner delivery");
                 } else {
                     int i = kick == Kick::Center ? 5:choosePass(kick == Kick::GoalKick);
                     pass(i, kick == Kick::GoalKick, true);
@@ -423,11 +423,11 @@ public:
             ball = mix(origin, destination, std::clamp(timer / flightTime, 0.f, 1.f));
             if (timer >= flightTime)finishFlight();
         } else if (state == State::Collect) {
-            if (dist(players[receiveSide][receiver], destination)<17)carry(receiveSide, receiver, outcome == End::Save ? "Parada del portero":outcome == End::Steal ? "Recuperacion":outcome == End::Rebound ? "Segunda jugada":"Posesion");
+            if (dist(players[receiveSide][receiver], destination)<17)carry(receiveSide, receiver, outcome == End::Save ? "Goalkeeper save":outcome == End::Steal ? "Ball recovered":outcome == End::Rebound ? "Second ball":"Possession");
         } else if (state == State::Celebration && timer >= 1.3f)restart(Kick::Center, 1 - lastTouch,{CX, CY});
         if (elapsed >= duration && nextGoal == goals.size() && state != State::Celebration && state != State::Flight) {
             done = true;
-            description = "FINAL DEL PARTIDO";
+            description = "FULL TIME";
         }
     }
 

@@ -22,7 +22,7 @@ void Equipo::mostrar() const {
 
 void Equipo::mostrarplantilla() const {
     for (size_t i = 0; i<player.size();++i) {
-        cout << i + 1 << " " <<(find(titulares.begin(), titulares.end(), i) != titulares.end() ? "[T] ":"[S] ");
+        cout << i + 1 << " " <<(find(titulares.begin(), titulares.end(), i) != titulares.end() ? "[XI] ":"[S] ");
         player[i].mostrar();
     }
 
@@ -38,7 +38,7 @@ void Equipo::elegirTitulares() {
             bool match = q == p ||(q == "DEF" &&(p == "LD" || p == "DFC" || p == "LI")) ||(q == "MED" &&(p == "MCD" || p == "MC" || p == "MCO")) ||(q == "ATA" &&(p == "ED" || p == "DC" || p == "EI"));
             if (match && find(titulares.begin(), titulares.end(), i) == titulares.end() &&(best<0 || player[i].media>player[best].media))best = i;
         }
-        if (best<0)throw runtime_error("Plantilla incompleta: "+team +" "+p);
+        if (best<0)throw runtime_error("Incomplete squad: "+team +" "+p);
         titulares.push_back(best);
     }
 
@@ -68,7 +68,7 @@ void Equipo::calcularPromedios() {
 }
 
 void Equipo::mostrarPromedios() const {
-    cout << "Ataque: " << avrgAttack << " Medio: " << avrgMidfield << " Defensa: " << avrgDefense << '\n';
+    cout << "Attack: " << avrgAttack << " Midfield: " << avrgMidfield << " Defence: " << avrgDefense << '\n';
 }
 
 double Equipo::obtenerAtaque()const {

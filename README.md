@@ -51,10 +51,10 @@ The script compiles and launches `FootballManager2D.exe`. Keep the three data fi
 | Space | Pause / resume match replay |
 | x1 / x2 / x4 buttons | Change replay speed |
 | F11 | Toggle fullscreen |
-| Sonido | Toggle sound |
-| Saltar partido | Skip the replay, keeping the simulated result |
+| Sound | Toggle sound |
+| Skip match | Skip the replay, keeping the simulated result |
 
-Use **Nueva partida** to create a club, **Plantilla / tactica** to manage the lineup, and **Partido 2D** to play the next matchday. Select a starter and a substitute of the same position to make a change. Use **Guardar partida** to save and **Cargar partida** to resume. The local save file is `Partida.txt`; saving replaces the previous save.
+Use **New game** to create a club, **Squad / tactics** to manage the lineup, and **2D Match** to play the next matchday. Select a starter and a substitute of the same position to make a change. Use **Save game** to save and **Load game** to resume. If you try to leave with unsaved changes, the game offers Save and leave, Leave without saving, or Cancel. The local save file is `Partida.txt`; saving replaces the previous save.
 
 ## Code organization
 
